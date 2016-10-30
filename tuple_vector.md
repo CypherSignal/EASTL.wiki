@@ -117,3 +117,36 @@ This is the sort of thing that tuple_vector is intended to be used for, so that 
 
 In this example, we would want to instead do the following with a tuple_vector:
 
+	struct _pos0 { float val; };
+	struct _pos1 { float val; };
+	struct _pos2 { float val; };
+	struct _vel0 { float val; };
+	struct _vel1 { float val; };
+	struct _vel2 { float val; };
+	struct _age { double val; };
+
+	typedef tuple_vector<bool, _pos0, _pos1, _pos2, _vel0, _vel1, _vel2, _age> Particles;
+
+	void updateParticles(float dt, Particles& particles)
+	{
+		for (auto& particle : particles)
+		{
+			if (get<bool>(particle))
+			{
+				get<_pos0>(particle).val += get<_vel0>(particle).val * dt;
+				get<_pos1>(particle).val += get<_vel1>(particle).val * dt;
+				get<_pos2>(particle).val += get<_vel2>(particle).val * dt;
+				get<_age>(particle).val += dt;
+			}
+		}
+	}
+	
+	void removeDeadParticles(double maxAge, Particles& particles)
+	{
+		particles.erase(
+			remove_if(particles.begin(), particles.end(),
+				[maxAge](const Particles::iterator::reference particle) { return get<_age>(particle).val >= maxAge; })
+			);
+	}
+
+It's not perfect, largely because of issues with tuple not being able to access fields by name, but rather only by type or index, resulting in some awkwardness in its declaration. However, it is still a significant improvement in terms of developer-facing code, while still having a similar data arrangement as the original SoA implementation.
