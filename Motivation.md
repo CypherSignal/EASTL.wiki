@@ -1,8 +1,3 @@
-
-## Motivation
-
-As a foreword, this post - and implementation - will generally lean towards a focus on modern consumer x86 hardware from the last 5-6 years and going forward.
-
 Typically, when focusing on an area of code that needs to have overall execution time reduced, there are several core approaches that may be taken:
 
 1. Reduce the algorithmic complexity, which can typically yield 10-100x improvements in execution time e.g. removing memory allocations in a deep inner loop, or reducing the big-O that an algorithm uses 
