@@ -72,12 +72,48 @@ On its own, this function is not that offensive. An index is added to iterate th
 	{
 		for (auto& iter = particles.begin(); iter != particles.end(); ++iter)
 		{
-			if (iter.age >= maxAge)
+			if (iter->age >= maxAge)
 			{
-				iter = particles.erase(iter);
+				iter = particles.erase_unsorted(iter);
 			}
 		}
 	}
 
 versus,
+
+	void removeDeadParticles(double maxAge, Particles& particles)
+	{
+		int numParticles = particles.isActive().size();
+		for (int i = 0; i < numParticles; ++i)
+		{
+			if (particles.age[i] >= maxAge)
+			{
+				particles.pos[0].erase_unsorted(particles.pos[0].begin()+i);
+				particles.pos[1].erase_unsorted(particles.pos[1].begin()+i);
+				particles.pos[2].erase_unsorted(particles.pos[2].begin()+i);
+				particles.vel[0].erase_unsorted(particles.vel[0].begin()+i);
+				particles.vel[1].erase_unsorted(particles.vel[1].begin()+i);
+				particles.vel[2].erase_unsorted(particles.vel[2].begin()+i);
+				particles.isActive.erase_unsorted(particles.isActive.begin()+i);
+				particles.age.erase_unsorted(particles.age.begin()+i);
+				--i;
+			}
+		}
+	}
+
+In fact, the first example with vector<Particle>& may be simplified even further, by simply using an STL algorithm:
+
+	void removeDeadParticles(double maxAge, vector<Particle>& particles)
+	{
+		particles.erase(
+			remove_if(particles.begin(), particles.end(),
+				[maxAge](const Particle& iter) { return iter->age >= maxAge; })
+			);
+	}
+
+Doing something like this is impractical, if not impossible, because all of the STL algorithms, and C++ as a whole, prefers dealing with a single object, providing a single interface. This knock-on effect of having to write more code can become rather bothersome and error-prone as it accumulates - all to make one loop slightly faster.
+
+This is the sort of thing that tuple_vector is intended to be used for, so that it can be slightly easier to manage the data without adding adverse complexity.
+
+In this example, we would want to instead do the following with a tuple_vector:
 
