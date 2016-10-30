@@ -1,0 +1,1 @@
+The interface of the tuple_vector should be largely similar to that of (std::vector)[http://en.cppreference.com/w/cpp/container/vector]. The user should be able to add and insert elements at will, retrieve elements at will, perform simple queries, and also (get iterators from it)[https://github.com/CypherSignal/EASTL/wiki/Implementation-of-tuple_vector::iterator]
