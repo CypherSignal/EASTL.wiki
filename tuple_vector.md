@@ -17,7 +17,7 @@ The main focus of tuple_vector is on #2, which is one major focus of "data-orien
 
 Consider the following, roughly inspired by Fredriksson's presentation, that we would write in typical STL code:
 
-`
+> 
 struct Particle
 {
   bool isActive;
@@ -38,4 +38,4 @@ void updateParticles(float dt, vector<Particle>& particles)
        particle.age += dt;
     }
 }
-`
+>
