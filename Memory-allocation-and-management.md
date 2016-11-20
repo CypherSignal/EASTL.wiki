@@ -1,5 +1,3 @@
-## Memory Allocation and Management
-
 The structure-of-arrays data format comes in as a part of TupleVecLeaf, in that it stores a pointer to its own array of data, but this pointer is largely managed by the TupleVecImpl. This management is not limited to just allocating and freeing the memory, but also coordinating - with some "TupleRecurser" helpers - the location of the data that each TupleVecLeaf points to.
 
 The TupleRecursers do a compile-time recursion, with one level of recursion for each element, which operates as follows:
