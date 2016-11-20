@@ -141,4 +141,4 @@ In this example, we would want to instead do the following with a tuple_vector:
 			);
 	}
 
-It's not perfect, largely because of issues with tuple not being able to access fields by name, but rather only by type or index, resulting in some awkwardness in its declaration. However, it is still a significant improvement in terms of developer-facing code, while still having a similar data arrangement as the original SoA implementation.
+It's not perfect, largely because of issues with tuple not being able to access fields by name, but rather only by type or index, resulting in some awkwardness in its declaration. However, I feel it is still a significant improvement in terms of developer-facing code, while still having a similar data arrangement as the original SoA implementation.
