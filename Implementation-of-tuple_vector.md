@@ -7,3 +7,15 @@ The most major difference is that its declaration is not of one type, but rather
 The implementation underneath is largely similar to tuple. First off, the tuple_vector itself is mostly a wrapper and accessor for a TupleVecImpl underneath. This TupleVecImpl is set up so that there is not just a single parameter pack of typenames, (Ts) but also an integer sequence from 0 to the number of types provided (Indices). The TupleVecImpl then has multiple inheritance to a series of TupleVecLeaf's, with each TupleVecLeaf representing an accessor for one element of the tuple. A parameter pack expansion of Indices and Ts as template arguments to TupleVecLeaf allows for later accesses to the tuple because each TupleVecLeaf can be uniquely identified.
 
 For example, `tuple_vector<int, float, bool, float>` would wrap a `TupleVecImpl<...>` defined as `TupleVecImpl<0, 1, 2, 3, int, float, bool, float>`, which would inherit from `TupleVecLeaf<0, int>`, `TupleVecLeaf<1, float>`, `TupleVecBool<2, bool>`, and `TupleVecLeaf<3, float>`. This means that each leaf knows what type it has, and when we do index'ed get's to the tuple_vector, it is possible to deduce precisely what leaf to get at via the index, e.g. type-cast a `TupleVecImpl` to a `TupleVecLeaf<1, float>`
+
+The structure-of-arrays data format comes in as a part of TupleVecLeaf, in that it stores a pointer to its own array of data, but this pointer is largely managed by the TupleVecImpl. This management is not limited to just allocating and freeing the memory, but also coordinating - with some "TupleRecurser" helpers - the location of the data that each TupleVecLeaf points to.
+
+The TupleRecursers do a compile-time recursion, with one level of recursion for each element, which operates as follows:
+
+1. Determine what the offset into the blob of data should be for the current element in the list based on the capacity, element size, and element alignment.
+2. Recurse inwards for each element, accumulating the total size used thus far, until there are no elements left. At this point, the total memory required is known, and the overall alignment is computed based on the maximum alignment computed across all of the types, and then a single memory allocation is made with that information.
+3. As the recursion unrolls, the pointer for each TupleVecLeaf is computed using the offset that was determined while recursing inwards, and the TupleVecLeaf's data is moved from its original location to its destination.
+
+In this way, a single allocation is performed for all of the data, and packed as tightly together as possible without rearranging the list of elements as specified. The following is a small example of this in action:
+
+
