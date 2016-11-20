@@ -18,6 +18,25 @@ The TupleRecursers do a compile-time recursion, with one level of recursion for 
 2. Recurse inwards for each element, accumulating the total size used thus far, until there are no elements left. At this point, the total memory required is known, and the overall alignment is computed based on the maximum alignment computed across all of the types, and then a single memory allocation is made with that information.
 3. As the recursion unrolls, the pointer for each TupleVecLeaf is computed using the offset that was determined while recursing inwards, and the TupleVecLeaf's data is moved from its original location to its destination.
 
-In this way, a single allocation is performed for all of the data, and packed as tightly together as possible without rearranging the list of elements as specified. The following is a small example of this in action:
+In this way, a single allocation is performed for all of the data, and packed as tightly together as possible without rearranging the list of elements as specified. The following is a small example of how this looks in action.
 
+`
+struct Vec4
+{
+   float val[4] __attribute__((aligned(16)));
+};
 
+struct Marker
+{
+   char ch[3];
+};
+tuple_vector<bool, Vec4, Marker, int> tvec;
+`
+
+The following is a table of data for tvec, as well as a legend for the following images.
+![Table/legend for tvec](http://i.imgur.com/uduiKXE.png)
+
+The following are images showing what the memory layout of tvec looks like with the associated capacities. The lighter colour areas indicate regions of memory that have been reserved due to the alignment requirements of the next element, but are literally unused.
+![Memory map with capacity of 1](http://i.imgur.com/SjM0CYa.png)
+![Memory map with capacity of 3](http://i.imgur.com/rnEyPNC.png)
+![Memory map with capacity of 5](http://i.imgur.com/iiG8CEU.png)
