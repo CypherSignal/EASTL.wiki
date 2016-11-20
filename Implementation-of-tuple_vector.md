@@ -37,6 +37,6 @@ The following is a table of data for tvec, as well as a legend for the following
 ![Table/legend for tvec](http://i.imgur.com/uduiKXE.png)
 
 The following are images showing what the memory layout of tvec looks like with the associated capacities. The lighter colour areas indicate regions of memory that have been reserved due to the alignment requirements of the next element, but are literally unused.
-![Memory map with capacity of 1](http://i.imgur.com/SjM0CYa.png)
-![Memory map with capacity of 3](http://i.imgur.com/rnEyPNC.png)
-![Memory map with capacity of 5](http://i.imgur.com/iiG8CEU.png)
+![Memory map with capacity of 1](http://i.imgur.com/tgBAiR3.png)
+![Memory map with capacity of 3](http://i.imgur.com/GBhraN2.png)
+![Memory map with capacity of 5](http://i.imgur.com/VHhHFbQ.png)
