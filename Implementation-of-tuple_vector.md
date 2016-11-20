@@ -20,16 +20,16 @@ The TupleRecursers do a compile-time recursion, with one level of recursion for 
 
 In this way, a single allocation is performed for all of the data, and packed as tightly together as possible without rearranging the list of elements as specified. The following is a small example of how this looks in action.
 
-`struct Vec4`
-`{`
-   `float val[4] __attribute__((aligned(16)));`
-`};`
+> struct Vec4
+> {
+>     float val[4] __attribute__((aligned(16)));
+> };
 
-`struct Marker`
-`{`
-   `char ch[3];`
-`};`
-`tuple_vector<bool, Vec4, Marker, int> tvec;`
+> struct Marker
+> {
+>     char ch[3];
+> };
+> tuple_vector<bool, Vec4, Marker, int> tvec;
 
 The following is a table of data for tvec, as well as a legend for the following images.
 ![Table/legend for tvec](http://i.imgur.com/uduiKXE.png)
