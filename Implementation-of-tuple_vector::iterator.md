@@ -1,1 +1,9 @@
-TODO: fill me in
+To start off, the iterator for tuple_vector satisfies all of the requirements for the [RandomAccessIterator](http://en.cppreference.com/w/cpp/concept/RandomAccessIterator) in the STL spec. (aside: at time of writing, I'm not sure if it will satisfy the requirements for [ContiguousIterator](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3884.pdf)but it may as a happy accident)
+
+Despite satisfying the requirements, it is worth noting that its definitions for `value_type`, `reference`, and `pointer`, as referred to by the iterator type_traits, may seem a bit odd. Specifically, for a `tuple_vector<Ts...>`, the iterator for it has the following definitions:
+
+* `value_type`: `tuple<Ts...>`
+* `reference`: `tuple<Ts&...>`
+* `pointer`: `tuple<Ts*...>`
+
+However, this does not mean that the storage for the iterator itself is defined to be `tuple<Ts*...>`. This was experimented with, but instead the storage is just the current index for the iterator, as well as a pointer to the original tuple_vector. With this, dereferencing the iterator involves creating the `tuple<Ts&...>` on-demand, by doing a little bit of pointer-arithmetic for each element. In some tests, it was noted that - after compiler optimizations against both clang and MSVC - this tended to faster than storing a tuple of pointers. This was largely because the tuple of pointers would involve a lot of redundant tracking and incrementing of each pointer in, e.g., a simple range-based for loop, and the compiler was unable to recognize pointers that were being unused. On the other hand, when derefencing an iterator and immediately doing a `get` on one of the values in the returned `tuple<Ts&...>`, (e.g. `get<2>(*iter)`) the compiler is able to consistently recognize that the other members of the `tuple<Ts&...>` are not needed, and does not compute them.
