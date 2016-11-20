@@ -8,6 +8,8 @@ The implementation underneath is largely similar to tuple. First off, the tuple_
 
 For example, `tuple_vector<int, float, bool, float>` would wrap a `TupleVecImpl<...>` defined as `TupleVecImpl<0, 1, 2, 3, int, float, bool, float>`, which would inherit from `TupleVecLeaf<0, int>`, `TupleVecLeaf<1, float>`, `TupleVecBool<2, bool>`, and `TupleVecLeaf<3, float>`. This means that each leaf knows what type it has, and when we do index'ed get's to the tuple_vector, it is possible to deduce precisely what leaf to get at via the index, e.g. type-cast a `TupleVecImpl` to a `TupleVecLeaf<1, float>`
 
+## Memory Allocation and Management
+
 The structure-of-arrays data format comes in as a part of TupleVecLeaf, in that it stores a pointer to its own array of data, but this pointer is largely managed by the TupleVecImpl. This management is not limited to just allocating and freeing the memory, but also coordinating - with some "TupleRecurser" helpers - the location of the data that each TupleVecLeaf points to.
 
 The TupleRecursers do a compile-time recursion, with one level of recursion for each element, which operates as follows:
