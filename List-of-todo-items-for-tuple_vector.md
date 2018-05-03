@@ -1,6 +1,5 @@
 The following is an unsorted list of high-level 'todo' items that need to be accomplished for tuple_vector to make sure it's ready for some kind of release.
 
-* (a small thing) DoGrow currently only grows one element at a time, but this was largely for debug purposes.
 * Complete the interface as a whole. Ideally, it should cover about as many bases as [vector](http://en.cppreference.com/w/cpp/container/vector) does especially with regards to const/non-const variants of functions. It would be worth deferring this until, at least, the allocator and/or named-gets are addressed or written off.
 * Add support for specifying a custom allocator type. It would be good to address this sooner rather than later, because this may have a significant impact on certain parts of the interface and implementation. 
    * In particular, it should still be possible to declare a tuple_vector without having to specify an allocator. It may be that tuple_vector will have to inherit from some other class where the allocator is defined as the _first_ type, not the _last_ type, to work around restrictions related to the variadic template, and then tuple_vector is locked in to just explicitly specifying the stock EASTLAllocatorType. Simiarly, the eventual fixed_tuple_vector may need its metadata to specified as the first parameters.
