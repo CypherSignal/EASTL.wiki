@@ -1,4 +1,4 @@
-# Inability to specify custom allocator types without modifying/mimicking the original class
+## Inability to specify custom allocator types without modifying/mimicking the original class
 
 One bit of functionality that other eastl containers have is the ability to provide a custom allocator type as part of the template definition. However, due to restrictions in how C++ handles a template parameter list that includes variadic templates, it is not desirable to try and have the allocator type be defined as a template argument to tuple_vector directly, because a default type can not be specified. Declaring a tuple_vector, under nearly all circumstances, should not require specifying the allocator type, and other eastl containers handle this by having the Allocator be an optional template argument, e.g.
 
