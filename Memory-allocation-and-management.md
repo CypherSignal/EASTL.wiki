@@ -27,5 +27,5 @@ The following are images showing what the memory layout of tvec's allocation loo
 ![Memory map with capacity of 3](http://i.imgur.com/GBhraN2.png)
 ![Memory map with capacity of 5](http://i.imgur.com/VHhHFbQ.png)
 
-And lastly, here is a view to the tvec data in a memory watch window in Visual Studio 2015, with each member filled in with some example data (e.g. the vec4 filled with {1.0f, 1.0f, 1.0f, 1.0f} and the Marker with "ABC"). As you can see by comparing against the diagram above, there are bytes that are just "cd", which is simply what VS has marked as default/unmodified memory.
-![VS2015 memory watch window](http://i.imgur.com/g2Tr3y3.png)
+And lastly, here is a view to the tvec data in a memory watch window in Visual Studio, with each member filled in with some example data (e.g. the vec4 filled with {1.0f, 1.0f, 1.0f, 1.0f} and the Marker with "ABC"). As you can see by comparing against the diagram above, there are bytes that are just "cd", which is simply what has been marked as unwritten memory that is yet to be allocated.
+![VS memory watch window](http://i.imgur.com/g2Tr3y3.png)
