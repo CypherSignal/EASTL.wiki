@@ -4,4 +4,4 @@ The following is an unsorted list of high-level 'todo' items that need to be acc
 * Try to see if compilation times are a problem. May need to try and reduce # of generated functions. If it's a problem, investigate if there's any good wins to address this in the code itself.
 * I've done some benchmarks in the past as sanity-tests, but they should probably be archived or stored somewhere just so that there's something to point to.
 * Try and see if codegen around ranged-fors, or other iterator management, can be cleaned up some. Without inlining, the codegen is downright pitiful, and ends up doing a lot of evaluations and data hits that result in an overwhelming negative loss.
-** Action: sprinkle "inline" tags everywhere - relwithdebuginfo reflects that appropriately. Should be good enough.
+* * Action: sprinkle "inline" tags everywhere - relwithdebuginfo reflects that appropriately. Should be good enough.
