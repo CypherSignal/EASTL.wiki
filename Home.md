@@ -1,1 +1,1 @@
-Welcome to this fork of the EASTL repo. I'm currently focusing efforts on an implementation of a structure-of-arrays STL container called [tuple_vector](https://github.com/CypherSignal/EASTL/wiki/tuple_vector).
+Welcome to this fork of the EASTL repo. I'm currently focusing efforts on an implementation of a structure-of-arrays STL-compatible container called [tuple_vector](https://github.com/CypherSignal/EASTL/wiki/tuple_vector).
