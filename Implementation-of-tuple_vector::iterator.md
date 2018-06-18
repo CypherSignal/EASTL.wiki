@@ -1,6 +1,6 @@
-To start off, the iterator for tuple_vector satisfies all of the requirements for the [RandomAccessIterator](http://en.cppreference.com/w/cpp/concept/RandomAccessIterator) in the STL spec. (aside: at time of writing, I'm not sure if it will satisfy the requirements for [ContiguousIterator](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3884.pdf)but it may as a happy accident)
+The iterator for tuple_vector satisfies all of the requirements for the [RandomAccessIterator](http://en.cppreference.com/w/cpp/named_req/RandomAccessIterator) in the STL spec. Note that [ContiguousIterator](http://en.cppreference.com/w/cpp/named_req/ContiguousIterator) is not satisfied.
 
-As well, in terms of the other iterator traits, given `tuple_vector<Ts...>`, its iterator has the following definitions:
+In terms of the other iterator traits, given `tuple_vector<Ts...>`, the iterator has the following definitions:
 
 * `value_type`: `tuple<Ts...>`
 * `reference`: `tuple<Ts&...>`
@@ -37,4 +37,10 @@ The compiler was still able to reduce the code-gen to something approximately as
 
 It seems that in most circumstances, the compiler was able to simplify the code because it had context of mTupleVec itself was changing - or not as the case may or may not have been. However, even in cases like running some simple algorithms - especially ones that did swaps or copies that required dereferencing and utilizing the full contents of the iterator - the code-gen suffered, and many extra data hops were required to re-resolve mTupleVec's data pointers.
 
-So, the third attempt, and is what is currently implemented, was a medium between the first two: have the iterator store and track an index into the tuple_vector, and store an immutable copy of all of the source tuple_vector's data pointers at creation time. This maintains the simplicify of manipulation of the iterator, 
+So, the third attempt, and is what is currently implemented, was a medium between the first two: have the iterator store and track an index into the tuple_vector, and store an immutable copy of all of the source tuple_vector's data pointers at creation time. This maintains the simplicify of manipulation of the iterator by only changing a single index, but also eliminates the data-hop and re-referencing to the tuple_vector. That is, dereferencing the iterator now looks more like:
+
+`return tuple<Ts&...>((mpData[Indices])[mIndex]...);`
+
+This way, the compiler does not have to double-check if the data pointers in the tuple_vector have changed behind its back, because they're stored as const values on the iterator structure, which itself is often stored and utilized as a local variable anyway. 
+
+Naturally, this solution results in compiled code that tends to be very similar to manually managing a series of vectors with a common index.
