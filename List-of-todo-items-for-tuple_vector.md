@@ -14,6 +14,3 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
 * Better error-checking:
   * Clarify assumptions around iterators sharing data ptrs
   * Many accesses do not have their bounds checked
-  * Add a validate function for testing purposes
-
-* Sprinkle noexcept everywhere appropriate
