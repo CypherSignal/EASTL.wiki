@@ -6,8 +6,6 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
   * Look to de-duplicate the code, a bit?
 
 
-* Try to see if compilation times are a problem. May need to try and reduce # of generated functions. If it's a problem, investigate if there's any good wins to address this in the code itself.
-
 * Prepare a slew of benchmarks
   * Especially test functions that modify the container.
 
