@@ -11,6 +11,3 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
 * Prepare a slew of benchmarks
   * Especially test functions that modify the container.
 
-* Better error-checking:
-  * Clarify assumptions around iterators sharing data ptrs
-  * Many accesses do not have their bounds checked
