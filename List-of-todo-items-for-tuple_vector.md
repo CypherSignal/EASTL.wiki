@@ -6,6 +6,4 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
   * Look to de-duplicate the code, a bit?
 
 
-* Prepare a slew of benchmarks
-  * Especially test functions that modify the container.
-
+* Finish prepping benchmarks (esp. demonstrate dense vs. sparse data)
