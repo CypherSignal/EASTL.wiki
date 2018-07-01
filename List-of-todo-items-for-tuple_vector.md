@@ -4,6 +4,3 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
   * Some more cases around rvalues need to be identified
   * Test more varieties of iterators - anywhere an iterator works, a move-iter and reverse-iter should as well.
   * Look to de-duplicate the code, a bit?
-
-
-* Finish prepping benchmarks (esp. demonstrate dense vs. sparse data)
