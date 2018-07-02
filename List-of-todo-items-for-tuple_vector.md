@@ -2,4 +2,3 @@ The following is an unsorted list of 'todo' items that need to be accomplished f
 
 * Complete the interface as a whole. Ideally, it should cover about as many bases as [vector](http://en.cppreference.com/w/cpp/container/vector) does
   * Some more cases around rvalues need to be identified
-  * Look to de-duplicate the code, a bit?
